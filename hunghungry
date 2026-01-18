@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hưng Đoàn | Official Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #bd00ff;
+            --bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Background Animation Effect */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(189, 0, 255, 0.1), transparent 60%),
+                        radial-gradient(circle at 10% 10%, rgba(0, 242, 255, 0.1), transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeInDown 1s ease;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px var(--primary);
+            margin-bottom: 20px;
+            object-fit: cover;
+            /* Placeholder ảnh đại diện */
+            background: url('https://api.dicebear.com/7.x/avataaars/svg?seed=HungDoan') center no-repeat;
+            background-size: cover;
+            background-color: #222;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Content Sections */
+        .section-title {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #ccc;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid var(--primary);
+        }
+
+        /* Contact Button */
+        .contact-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <header>
+            <img src="https://ui-avatars.com/api/?name=Hung+Doan&background=0D8ABC&color=fff&size=150" alt="Avatar" class="avatar">
+            <h1>Hưng Đoàn</h1>
+            <p class="tagline">Music Producer | Content Creator | Tech Enthusiast</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+            </div>
+        </header>
+
+        <section>
+            <h2 class="section-title">About Me</h2>
+            <div class="card">
+                <p>
+                    Hi, mình là Hưng. Hiện đang là học sinh lớp 12 tại Hải Phòng. 
+                    Mình đam mê công nghệ, thích vọc vạch máy tính (PC Hardware, BIOS) và sáng tạo nội dung số.
+                    Mục tiêu sắp tới: Chinh phục kỳ thi THPTQG và hướng tới du học Đức.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">My Flex & Skills</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-music"></i>
+                    <h3>Music Production</h3>
+                    <p>Chuyên trị dòng Vinahouse & Lofi. Có khả năng tạo beat, mix nhạc và cảm thụ âm thanh tốt.</p>
+                    <div class="tags">
+                        <span class="tag">FL Studio</span>
+                        <span class="tag">Vinahouse</span>
+                        <span class="tag">Lofi Chill</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Pro Gamer</h3>
+                    <p>Leo rank thần tốc. Sở hữu kỹ năng cao trong các tựa game FPS và MOBA mobile.</p>
+                    <div class="tags">
+                        <span class="tag">Free Fire</span>
+                        <span class="tag">Liên Quân</span>
+                        <span class="tag">CF Legends</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Tech Expert</h3>
+                    <p>Am hiểu về phần cứng máy tính, tối ưu hiệu năng và xử lý các vấn đề kỹ thuật.</p>
+                    <div class="tags">
+                        <span class="tag">PC Build</span>
+                        <span class="tag">iOS Tips</span>
+                        <span class="tag">Photography</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <a href="mailto:hunghungry94@gmail.com" class="contact-btn">
+            Liên hệ hợp tác (Booking)
+        </a>
+
+        <footer>
+            <p>&copy; 2026 Hung Doan. Made with 🔥 in Hai Phong.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
